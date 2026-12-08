@@ -1,0 +1,29 @@
+/* historia.css · linha do tempo "Nossa História": fio dourado à esquerda, um coração por marco */
+.timeline { list-style: none; margin: 0; padding: 0 0 0 52px; position: relative; display: flex; flex-direction: column; gap: 22px; }
+.timeline::before { content: ""; position: absolute; left: 17px; top: 18px; bottom: 18px; width: 2px; border-radius: 1px;
+  background: linear-gradient(var(--dourado), var(--rosa-antigo) 60%, transparent); transform-origin: top; transition: transform 2.2s var(--ease) .2s; }
+.js .timeline:not(.in)::before { transform: scaleY(0); }
+.js .timeline.reveal:not(.in) { opacity: 1; transform: none; }   /* o fio se desenha; quem aparece são os marcos */
+
+.tl-item { position: relative; }
+.tl-dot { position: absolute; left: -52px; top: 6px; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--vinho-fundo); color: var(--rosa-claro); box-shadow: 0 0 0 2px var(--dourado), 0 0 18px -2px rgba(198, 166, 107, .5); }
+.tl-dot svg { width: 16px; height: 16px; }
+.tl-card { padding: 20px 20px 22px; border-radius: 18px; background: linear-gradient(180deg, rgba(62, 29, 45, .74), rgba(41, 19, 32, .84));
+  border: 1px solid var(--line-rose); box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255, 248, 240, .07); }
+.tl-card::before { content: ""; position: absolute; left: -9px; top: 18px; width: 14px; height: 14px; transform: rotate(45deg); background: rgba(62, 29, 45, 1); border-left: 1px solid var(--line-rose); border-bottom: 1px solid var(--line-rose); }
+.tl-data { display: block; font-size: .875rem; letter-spacing: .16em; text-transform: uppercase; color: var(--dourado-claro); margin-bottom: 6px; }
+.tl-card h3 { font-size: 1.6rem; line-height: 1.2; margin-bottom: 8px; }
+.tl-card p { font-family: var(--text); font-size: 1rem; line-height: 1.75; color: var(--muted); }
+.tl-card img { display: block; width: 100%; max-height: 320px; object-fit: cover; border-radius: 12px; margin-top: 14px; }
+
+@media (max-width: 360px) {
+  .timeline { padding-left: 44px; }
+  .timeline::before { left: 13px; }
+  .tl-dot { left: -44px; width: 30px; height: 30px; }
+  .tl-card { padding: 18px 16px 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .timeline::before { transition: none; }
+  .js .timeline:not(.in)::before { transform: none; }
+}

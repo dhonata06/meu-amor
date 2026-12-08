@@ -1,0 +1,14 @@
+# Netlify: cabeçalhos de cache e segurança (outros hospedeiros podem ignorar este arquivo)
+/*
+  X-Robots-Tag: noindex, nofollow
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  X-Frame-Options: DENY
+/media/*
+  Cache-Control: public, max-age=31536000, immutable
+/css/*
+  Cache-Control: public, max-age=3600
+/js/*
+  Cache-Control: public, max-age=3600
+/config/*
+  Cache-Control: public, max-age=3600

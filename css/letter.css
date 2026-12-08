@@ -1,0 +1,96 @@
+/* letter.css · envelope, lacre, abertura e a carta em papel (Etapa 3)
+   Estados em #letterSec: .cracking (lacre quebrando) > .open (aba abre, papel sai) > .reading (carta se expande).
+   .broken marca que o lacre já foi rompido. */
+
+/* ---------- Cena do envelope ---------- */
+.scene { width: min(320px, 100%); margin: 0 auto; scroll-margin-top: 12px; }
+/* reserva, acima do envelope, o espaço que a aba aberta ocupa (58% da altura do envelope = 38,7% da largura) */
+.scene::before { content: ""; display: block; padding-top: 0; transition: padding-top .7s var(--ease) .2s; }
+#letterSec.open .scene::before { padding-top: 38.7%; }
+
+.envelope { display: block; position: relative; width: 100%; aspect-ratio: 3 / 2; padding: 0; border: 0; background: none; cursor: pointer; perspective: 1000px; -webkit-tap-highlight-color: transparent; }
+#letterSec:not(.cracking):not(.open) .envelope { animation: nudge 3s ease-in-out infinite; }
+@keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+.envelope:focus-visible { outline-offset: 8px; border-radius: 14px; }
+.envelope > span { position: absolute; border-radius: 12px; }
+
+/* fundo e forro interno (aparece quando a aba abre) */
+.env-back { inset: 0; z-index: 0; box-shadow: var(--shadow-soft), inset 0 0 0 1px var(--line-rose);
+  background: repeating-linear-gradient(135deg, rgba(198, 166, 107, .1) 0 2px, transparent 2px 11px), linear-gradient(#6A3249, #4C2236); }
+/* a folha dentro do envelope */
+.env-paper { left: 7%; right: 7%; top: 9%; bottom: 7%; z-index: 1; border-radius: 5px !important; display: grid; place-items: center;
+  background: linear-gradient(var(--champagne), #F4E3DD); box-shadow: 0 -2px 10px rgba(0, 0, 0, .25);
+  transition: transform .8s cubic-bezier(.3, .8, .3, 1) .55s, opacity .6s ease; }
+.env-paper::before { content: ""; width: 52%; height: 2px; background: rgba(197, 139, 155, .55); box-shadow: 0 9px 0 rgba(197, 139, 155, .4), 0 18px 0 rgba(197, 139, 155, .26); }
+#letterSec.open .env-paper { transform: translateY(-58%); }
+#letterSec.reading .env-paper { opacity: 0; transition-delay: 0s, .15s; }
+/* frente em "V" */
+.env-front { inset: 0; z-index: 2; background: linear-gradient(165deg, #52263C 0%, #3A1A2B 100%); clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%); }
+/* aba em 3D: por fora (vinho) e por dentro (forro) */
+.flap { left: 0; right: 0; top: 0; height: 58%; z-index: 3; border-radius: 0 !important; transform-origin: top center; transform-style: preserve-3d; transition: transform .8s var(--ease), z-index 0s .4s; }
+.flap > span { position: absolute; inset: 0; clip-path: polygon(0 0, 100% 0, 50% 100%); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flap-out { background: linear-gradient(#69324B, #4B2335); }
+.flap-in { transform: rotateY(180deg); background: repeating-linear-gradient(135deg, rgba(198, 166, 107, .12) 0 2px, transparent 2px 11px), linear-gradient(#7C3D57, #5C2A41); }
+#letterSec.open .flap { transform: rotateX(180deg); z-index: 0; }
+
+/* ---------- Lacre ---------- */
+.seal { left: 50%; top: 56%; width: 56px; height: 56px; margin: -28px 0 0 -28px; z-index: 4; border-radius: 50% !important; display: grid; place-items: center;
+  background: radial-gradient(circle at 35% 28%, #A94B68, #5A2136 72%); color: var(--dourado-claro);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, .5), inset 0 0 0 2px rgba(226, 201, 143, .35), inset 0 -4px 7px rgba(0, 0, 0, .35); }
+.seal::after { content: ""; position: absolute; inset: 6px; border-radius: 50%; border: 1px solid rgba(226, 201, 143, .4); }
+.seal b { position: relative; z-index: 1; font-family: var(--display); font-weight: 700; font-size: 1.0625rem; letter-spacing: .02em; text-shadow: 0 1px 0 rgba(0, 0, 0, .4); }
+.seal b svg { width: 20px; height: 20px; display: block; }
+.seal i { position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: #8B3752; opacity: 0; }
+#letterSec:not(.cracking):not(.broken) .seal { animation: brilho 3s ease-in-out infinite; }
+@keyframes brilho { 50% { box-shadow: 0 6px 14px rgba(0, 0, 0, .5), 0 0 18px rgba(226, 201, 143, .45), inset 0 0 0 2px rgba(226, 201, 143, .5), inset 0 -4px 7px rgba(0, 0, 0, .35); } }
+#letterSec.cracking .seal { animation: quebra .55s ease-in forwards; }
+#letterSec.cracking .seal i { animation: estilhaco .55s ease-out .2s forwards; }
+@keyframes quebra { 0% { transform: scale(1); } 20% { transform: scale(1.1) rotate(-7deg); } 40% { transform: scale(1.06) rotate(6deg); } 65% { transform: scale(1.2) rotate(0); opacity: 1; } 100% { transform: scale(1.55); opacity: 0; } }
+@keyframes estilhaco { 0% { opacity: 1; transform: rotate(var(--a)) translateX(14px); } 100% { opacity: 0; transform: rotate(var(--a)) translateX(58px) scale(.5); } }
+#letterSec.broken .seal { opacity: 0; visibility: hidden; animation: none; }
+
+.hint { text-align: center; color: var(--muted); font-family: var(--text); font-style: italic; font-size: 1rem; line-height: 1.6; margin: 18px auto 0; max-width: 28ch; }
+#letterSec:not(.open) .hint { animation: respira 3.2s ease-in-out infinite; }
+@keyframes respira { 50% { opacity: .65; } }
+
+/* ---------- A carta (papel champagne) ---------- */
+.letter-wrap { display: grid; grid-template-rows: 0fr; margin-top: 0; transition: grid-template-rows .9s var(--ease), margin-top .9s var(--ease); }
+.letter-inner { overflow: hidden; min-height: 0; padding: 0 4px; opacity: 0; visibility: hidden; transition: opacity .8s ease .3s, visibility 0s .9s; }
+#letterSec.reading .letter-wrap { grid-template-rows: 1fr; margin-top: 30px; }
+#letterSec.reading .letter-inner { opacity: 1; visibility: visible; transition-delay: .3s, 0s; }
+
+.paper { position: relative; margin-bottom: 8px; padding: 58px 28px 46px; border-radius: 10px; color: #4A2030; scroll-margin-top: 16px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .33 0 0 0 0 .15 0 0 0 0 .22 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(120% 70% at 50% 0%, #FFFDF9, transparent 70%),
+    linear-gradient(180deg, var(--champagne), #F7E9E2);
+  box-shadow: 0 26px 50px -24px rgba(0, 0, 0, .85), 0 0 0 1px rgba(198, 166, 107, .55), inset 0 0 44px rgba(198, 166, 107, .14); }
+.paper::before { content: ""; position: absolute; inset: 9px; border: 1px solid rgba(198, 166, 107, .6); border-radius: 6px; pointer-events: none; }
+.paper-orn { position: absolute; top: 22px; left: 50%; transform: translateX(-50%); color: var(--rosa-antigo); display: flex; align-items: center; gap: 10px; }
+.paper-orn::before, .paper-orn::after { content: ""; width: 34px; height: 1px; background: linear-gradient(90deg, transparent, var(--dourado)); }
+.paper-orn::after { transform: scaleX(-1); }
+.paper-orn svg { width: 14px; height: 14px; }
+.para { font-family: var(--script); font-size: 2.1rem; line-height: 1.2; color: #7A2F47; margin-bottom: 20px; }
+.para:empty { display: none; }
+#letterText p { font-family: var(--text); font-size: 1.0625rem; line-height: 1.85; color: #4A2030; }
+#letterText p + p { margin-top: 1em; }
+#letterText p.strong { margin-top: 1.4em; text-align: center; font-family: var(--display); font-weight: 700; font-size: 1.55rem; line-height: 1.25; letter-spacing: .02em; color: #7A2F47; text-wrap: balance; }
+.caret { display: inline-block; width: 2px; height: 1.05em; margin-left: 2px; vertical-align: -0.15em; background: #7A2F47; animation: blink 1s steps(2, start) infinite; }
+@keyframes blink { to { visibility: hidden; } }
+.sign { margin-top: 1.1em; text-align: center; font-family: var(--script); font-size: 1.85rem; line-height: 1.35; color: #7A2F47; text-wrap: balance; }
+.sign:empty { display: none; }
+.acoes { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 22px 0 14px; }
+
+@media (max-width: 360px) {
+  .paper { padding: 54px 20px 40px; }
+  .para { font-size: 1.9rem; }
+}
+@media (min-width: 768px) {
+  .paper { padding: 64px 44px 52px; }
+  #letterText p { font-size: 1.125rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #letterSec .envelope, #letterSec .seal, #letterSec .hint { animation: none !important; }
+  .scene::before, .env-paper, .flap, .letter-wrap, .letter-inner { transition: none; }
+  #letterSec.cracking .seal i { animation: none; }
+}

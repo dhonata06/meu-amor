@@ -1,0 +1,232 @@
+<title>Foi Sem Querer, Mas Era Você</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Uma surpresa especial, feita especialmente para voçê meu amor. ❤️">
+<meta name="theme-color" content="#1A0C14">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%231A0C14'/%3E%3Cpath fill='%23E3B7C2' d='M12 19s-6.500-4-8.300-8.100C2.500 8.100 4.200 5.300 7 5.300c1.700 0 3.100.9 3.900 2.300h2.200c.8-1.400 2.200-2.300 3.900-2.300 2.800 0 4.500 2.800 3.300 5.600C18.500 15 12 19 12 19z'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add("js"); document.documentElement.classList.add("bv"); document.documentElement.lang = "pt-BR";</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/welcome.css">
+<link rel="stylesheet" href="css/sections.css">
+<link rel="stylesheet" href="css/letter.css">
+<link rel="stylesheet" href="css/gallery.css">
+<link rel="stylesheet" href="css/historia.css">
+<link rel="stylesheet" href="css/final.css">
+
+<noscript><p style="position:relative;z-index:99;max-width:30em;margin:15vh auto;padding:0 20px;text-align:center;color:#FFF8F0;font:1.125rem/1.6 Georgia,serif">Esta página precisa de JavaScript para abrir a carta e mostrar as memórias. Ative o JavaScript no navegador e recarregue. ❤️</p></noscript>
+
+<canvas id="stars" aria-hidden="true"></canvas>
+
+<!-- ETAPA 1 · BOAS-VINDAS -->
+<div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wNome" aria-describedby="wFrase">
+  <div class="w-inner">
+    <p class="w-eyebrow" id="wProjeto"></p>
+    <h1 id="wNome"></h1>
+    <span class="w-orn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.8 6.4 4.8c2 0 3.6 1.1 4.6 2.7h2c1-1.6 2.6-2.7 4.6-2.7 3.4 0 5.5 3.5 4 6.9C19.5 16.4 12 21 12 21z"/></svg></span>
+    <p class="w-frase" id="wFrase"></p>
+    <button class="btn-main w-btn" id="comecar" type="button"></button>
+  </div>
+</div>
+
+<main id="conteudo" tabindex="-1">
+  <header class="hero reveal" id="top">
+    <p class="eyebrow" id="couple"></p>
+    <div class="count"><span class="orn"></span><span>São <b id="days">0</b> dias de amor</span><span class="orn r"></span></div>
+    <div class="units" id="units" role="group" aria-label="Tempo juntos"></div>
+    <p class="since" id="since"></p>
+    <div class="mouse" aria-label="Role para baixo"></div>
+  </header>
+
+  <!-- ETAPA 2 · O ENCONTRO INESPERADO -->
+  <section class="intro" id="intro" aria-label="O encontro inesperado">
+    <p class="intro-texto reveal" id="introTexto"></p>
+    <blockquote class="intro-destaque reveal" style="--d:.25s"><p id="introDestaque"></p></blockquote>
+    <div class="trilha reveal" style="--d:.5s" aria-hidden="true"></div>
+  </section>
+
+  <!-- ETAPA 3 · A CARTA -->
+  <section class="reveal" id="letterSec">
+    <div class="sec-head"><h2 id="cartaTitulo"></h2><p id="cartaSub"></p></div>
+    <div class="scene" id="scene">
+      <button class="envelope" id="envelope" type="button" aria-expanded="false" aria-controls="letterWrap" aria-label="Abrir a carta">
+        <span class="env-back"></span>
+        <span class="env-paper"></span>
+        <span class="env-front"></span>
+        <span class="flap"><span class="flap-out"></span><span class="flap-in"></span></span>
+        <span class="seal" id="seal"><b id="sealTxt"></b><i style="--a:0deg"></i><i style="--a:60deg"></i><i style="--a:120deg"></i><i style="--a:180deg"></i><i style="--a:240deg"></i><i style="--a:300deg"></i></span>
+      </button>
+    </div>
+    <p class="hint" id="hint"></p>
+    <div class="letter-wrap" id="letterWrap"><div class="letter-inner">
+      <article class="paper" id="paper" aria-label="Carta">
+        <span class="paper-orn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.8 6.4 4.8c2 0 3.6 1.1 4.6 2.7h2c1-1.6 2.6-2.7 4.6-2.7 3.4 0 5.5 3.5 4 6.9C19.5 16.4 12 21 12 21z"/></svg></span>
+        <p class="para" id="cartaPara"></p>
+        <div id="letterText"></div>
+        <p class="sign" id="letterSign"></p>
+      </article>
+      <div class="acoes">
+        <button class="btn-soft" id="revealAll" type="button" hidden></button>
+        <button class="btn-main" id="continuar" type="button" hidden></button>
+      </div>
+    </div></div>
+  </section>
+
+  <div class="divider reveal"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.8 6.4 4.8c2 0 3.6 1.1 4.6 2.7h2c1-1.6 2.6-2.7 4.6-2.7 3.4 0 5.5 3.5 4 6.9C19.5 16.4 12 21 12 21z"/></svg></div>
+
+
+  <!-- GALERIA -->
+  <section class="reveal" id="gallery" aria-labelledby="galTitulo">
+    <div class="sec-head"><h2 id="galTitulo"></h2><p id="galSub"></p></div>
+    <div class="viewer">
+      <span class="counter" id="counter">1 / 1</span>
+      <button class="nav prev" id="prev" type="button" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="nav next" id="next" type="button" aria-label="Próxima"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="ctl ampliar" id="ampliar" type="button" aria-label="Ampliar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+      <button class="ctl sound" id="sound" type="button" aria-label="Ligar o som" hidden>
+        <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>
+        <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+      </button>
+      <button class="ctl pp" id="pp" type="button" aria-label="Pausar vídeo" hidden>
+        <svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>
+        <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+      </button>
+      <div class="track" id="track" tabindex="0" aria-label="Galeria de fotos e vídeos"></div>
+    </div>
+    <p class="legenda" id="legenda" aria-live="polite" hidden></p>
+    <div class="thumbs" id="thumbs"></div>
+  </section>
+
+  <div class="divider reveal"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.8 6.4 4.8c2 0 3.6 1.1 4.6 2.7h2c1-1.6 2.6-2.7 4.6-2.7 3.4 0 5.5 3.5 4 6.9C19.5 16.4 12 21 12 21z"/></svg></div>
+
+  <!-- LINHA DO TEMPO -->
+  <section class="reveal" id="historia" aria-labelledby="hisTitulo">
+    <div class="sec-head">
+      <svg class="icon-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <h2 id="hisTitulo"></h2><p id="hisSub"></p>
+    </div>
+    <ol class="timeline reveal" id="timeline"></ol>
+  </section>
+
+  <div class="divider reveal"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.8 6.4 4.8c2 0 3.6 1.1 4.6 2.7h2c1-1.6 2.6-2.7 4.6-2.7 3.4 0 5.5 3.5 4 6.9C19.5 16.4 12 21 12 21z"/></svg></div>
+
+  <!-- NOSSA MÚSICA -->
+  
+<section class="card music reveal" id="music">
+    <div class="sec-head">
+      <svg class="icon-accent" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V8h6V3H9z"/>
+      </svg>
+      <h2 id="musicTitle">Nossa Música</h2>
+      <p id="musicSub">A trilha sonora do nosso amor</p>
+    </div>
+
+    <div class="stage">
+
+      <div class="reveal-state">
+        <div class="eq" aria-hidden="true">
+          <i></i><i></i><i></i><i></i>
+        </div>
+        <span>Revelando...</span>
+      </div>
+
+      <!-- Player incorporado do Spotify -->
+      <div class="spotify-embed" id="musicLink">
+
+        <iframe
+          src="https://open.spotify.com/embed/track/7ncpeYDcVRsp7UA1US3mNu?utm_source=generator"
+          width="100%"
+          height="152"
+          frameborder="0"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy"
+          title="Nossa Música - Spotify">
+        </iframe>
+
+      </div>
+
+    </div>
+
+    <div class="notes" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V8h6V3H9z"/>
+      </svg>
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V8h6V3H9z"/>
+      </svg>
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V8h6V3H9z"/>
+      </svg>
+    </div>
+</section>
+
+<div class="divider reveal">
+  <svg viewBox="0 0 24 24" fill="currentColor">
+    <path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.8 6.4 4.8c2 0 3.6 1.1 4.6 2.7h2c1-1.6 2.6-2.7 4.6-2.7 3.4 0 5.5 3.5 4 6.9C19.5 16.4 12 21 12 21z"/>
+  </svg>
+</div>
+
+<!-- ETAPA 7 · MENSAGEM SECRETA -->
+  <section class="reveal" id="segredo" aria-labelledby="segTitulo">
+    <div class="sec-head"><h2 id="segTitulo"></h2><p id="segSub"></p></div>
+    <div class="segredo-cena">
+      <button class="coracao-secreto" id="coracao" type="button" aria-expanded="false" aria-controls="segMsg">
+        <span class="cs-halo" aria-hidden="true"></span>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.8 6.4 4.8c2 0 3.6 1.1 4.6 2.7h2c1-1.6 2.6-2.7 4.6-2.7 3.4 0 5.5 3.5 4 6.9C19.5 16.4 12 21 12 21z"/></svg>
+        <span class="sr-only" id="coracaoRotulo"></span>
+      </button>
+      <div class="burst" id="burst" aria-hidden="true"></div>
+    </div>
+    <p class="hint" id="segDica"></p>
+    <div class="segredo-msg" id="segMsg" role="region" aria-live="polite" aria-label="Mensagem secreta" hidden>
+      <blockquote id="segTexto"></blockquote>
+      <button class="btn-main" id="verPromessa" type="button"></button>
+    </div>
+  </section>
+
+  <!-- ETAPA 8 · PROMESSA FINAL -->
+  <section class="final" id="final" aria-labelledby="finTitulo" hidden>
+    <div class="divider"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.8 6.4 4.8c2 0 3.6 1.1 4.6 2.7h2c1-1.6 2.6-2.7 4.6-2.7 3.4 0 5.5 3.5 4 6.9C19.5 16.4 12 21 12 21z"/></svg></div>
+    <blockquote class="fin-frase" id="finFrase"></blockquote>
+    <div class="anel" aria-hidden="true">
+      <svg viewBox="0 0 120 120"><defs><linearGradient id="ouro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0DDAA"/><stop offset=".5" stop-color="#C6A66B"/><stop offset="1" stop-color="#8E7440"/></linearGradient></defs>
+        <circle cx="60" cy="74" r="32" fill="none" stroke="url(#ouro)" stroke-width="7"/>
+        <circle cx="60" cy="74" r="27.5" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="1"/>
+        <path d="M44 34l8-10h16l8 10-16 12z" fill="#3A1727" stroke="url(#ouro)" stroke-width="3" stroke-linejoin="round"/>
+        <path class="gema" transform="translate(48.5 24.5) scale(.9)" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.8 6.4 4.8c2 0 3.6 1.1 4.6 2.7h2c1-1.6 2.6-2.7 4.6-2.7 3.4 0 5.5 3.5 4 6.9C19.5 16.4 12 21 12 21z" fill="#E3B7C2"/></svg>
+      <span class="brilho b1"></span><span class="brilho b2"></span><span class="brilho b3"></span>
+    </div>
+    <h2 class="fin-titulo" id="finTitulo"></h2>
+  </section>
+
+  <div class="divider reveal"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.8 6.4 4.8c2 0 3.6 1.1 4.6 2.7h2c1-1.6 2.6-2.7 4.6-2.7 3.4 0 5.5 3.5 4 6.9C19.5 16.4 12 21 12 21z"/></svg></div>
+
+  <footer class="reveal"><p id="footer"></p></footer>
+</main>
+
+<!-- Tela cheia da galeria (fica fora do main para o resto da página poder ser travado) -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Mídia ampliada" hidden>
+  <button class="lb-btn lb-close" id="lbFechar" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <span class="lb-count" id="lbCount"></span>
+  <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Próxima"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="lb-stage" id="lbStage"></div>
+  <p class="lb-legenda" id="lbLegenda" hidden></p>
+</div>
+
+<!-- Ordem importa: conteúdo e configuração primeiro, depois a lógica. -->
+<script src="config/carta.js" defer></script>
+<script src="config/config.js" defer></script>
+<script src="js/util.js" defer></script>
+<script src="js/stars.js" defer></script>
+<script src="js/welcome.js" defer></script>
+<script src="js/hero.js" defer></script>
+<script src="js/music.js" defer></script>
+<script src="js/letter.js" defer></script>
+<script src="js/gallery.js" defer></script>
+<script src="js/historia.js" defer></script>
+<script src="js/final.js" defer></script>
+<script src="js/main.js" defer></script>
