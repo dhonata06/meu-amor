@@ -1,0 +1,54 @@
+/* welcome.css · tela de boas-vindas (Etapa 1) e introdução narrativa (Etapa 2) */
+
+/* ---------- Boas-vindas ---------- */
+/* A tela é transparente: o céu estrelado e a luz de fundo aparecem atrás dela. */
+.welcome {
+  position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; text-align: center;
+  padding: max(28px, env(safe-area-inset-top, 0px)) max(22px, env(safe-area-inset-right, 0px)) max(28px, env(safe-area-inset-bottom, 0px)) max(22px, env(safe-area-inset-left, 0px));
+  overflow-y: auto;
+  transition: opacity 1.3s var(--ease), transform 1.3s var(--ease), visibility 0s 1.3s;
+}
+html:not(.js) .welcome { display: none; }
+.welcome.saindo { opacity: 0; transform: scale(1.05); visibility: hidden; pointer-events: none; }
+.w-inner { position: relative; width: 100%; max-width: 420px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.w-inner::before { content: ""; position: absolute; left: 50%; top: 30%; width: 120%; aspect-ratio: 1; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(198, 166, 107, .16), rgba(197, 139, 155, .06) 55%, transparent); pointer-events: none; }
+.w-inner > * { position: relative; animation: wIn 1.5s var(--ease) both; animation-delay: calc(var(--k, 0) * .28s + .25s); }
+.w-inner > :nth-child(2) { --k: 1; } .w-inner > :nth-child(3) { --k: 2; } .w-inner > :nth-child(4) { --k: 3; } .w-inner > :nth-child(5) { --k: 5; }
+@keyframes wIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.w-eyebrow { font-size: .875rem; letter-spacing: .26em; text-transform: uppercase; color: var(--dourado-claro); }
+#wNome { font-family: var(--script); font-weight: 400; font-size: clamp(3.6rem, 19vw, 5.6rem); line-height: 1.05; color: var(--champagne); text-shadow: 0 0 34px rgba(198, 166, 107, .4); letter-spacing: 0; }
+.w-orn { color: var(--rosa-antigo); display: flex; align-items: center; gap: 12px; }
+.w-orn::before, .w-orn::after { content: ""; width: 44px; height: 1px; background: linear-gradient(90deg, transparent, var(--dourado)); }
+.w-orn::after { transform: scaleX(-1); }
+.w-orn svg { width: 16px; height: 16px; filter: drop-shadow(0 0 5px rgba(197, 139, 155, .6)); }
+.w-frase { font-family: var(--text); font-style: italic; font-size: 1.2rem; line-height: 1.7; color: var(--rosa-suave); max-width: 24ch; }
+.w-btn { margin-top: 10px; min-height: 52px; padding: 0 32px; font-size: 1.0625rem; }
+
+/* ---------- Introdução: O encontro inesperado ---------- */
+.intro { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 8px 4px 0; }
+.intro-texto { font-family: var(--text); font-size: 1.2rem; line-height: 1.9; color: var(--fg); max-width: 34ch; }
+.intro-destaque { margin: 40px 0 0; font-family: var(--display); font-style: italic; font-weight: 500; font-size: clamp(2rem, 8.4vw, 2.6rem); line-height: 1.2; color: var(--dourado-claro); max-width: 17ch; text-wrap: balance; }
+.intro-destaque::before { content: ""; display: block; width: 44px; height: 1px; margin: 0 auto 24px; background: var(--dourado); }
+.intro-destaque p { margin: 0; }
+/* um fio dourado desce e conduz até a carta */
+.trilha { position: relative; width: 1px; height: 112px; margin-top: 36px; background: linear-gradient(var(--dourado), transparent); }
+.trilha::after { content: ""; position: absolute; left: 50%; top: 0; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: var(--dourado-claro); box-shadow: 0 0 10px rgba(226, 201, 143, .7); animation: desce 2.8s ease-in-out infinite; }
+@keyframes desce { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(106px); opacity: 0; } }
+
+@media (max-width: 360px) {
+  .intro-texto { font-size: 1.1rem; }
+}
+@media (min-width: 768px) {
+  .intro-texto { font-size: 1.3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .welcome { transition: none; }
+  .w-inner > * { animation: none; }
+  .trilha::after { animation: none; opacity: 0; }
+}
+.welcome {
+  position: fixed;
+  inset: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
